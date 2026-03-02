@@ -1,0 +1,36 @@
+<nav class="navbar" [class.scrolled]="scrolled()">
+  <div class="nav-container">
+    <a class="logo" routerLink="/" (click)="closeMenu()">
+      <img src="assets/images/logo.svg" alt="DEXY logo" class="logo-img" />
+    </a>
+
+    <ul class="nav-links" [class.open]="menuOpen()">
+      <li>
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+           (click)="closeMenu()">Početna</a>
+      </li>
+      <li>
+        <a routerLink="/gallery" routerLinkActive="active"
+           (click)="closeMenu()">Galerija</a>
+      </li>
+      <li>
+        <a routerLink="/contact" routerLinkActive="active"
+           (click)="closeMenu()">Kontakt</a>
+      </li>
+      <li class="nav-cta">
+        <a routerLink="/contact" class="btn-gold" (click)="closeMenu()">Rezervišite termin</a>
+      </li>
+    </ul>
+
+    <button class="hamburger" (click)="toggleMenu()" [class.open]="menuOpen()" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Overlay for mobile menu -->
+@if (menuOpen()) {
+  <div class="menu-overlay" (click)="closeMenu()"></div>
+}

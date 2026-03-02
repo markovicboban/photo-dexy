@@ -1,0 +1,144 @@
+<div class="contact-page">
+  <!-- Zaglavlje stranice -->
+  <header class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="page-header-overlay"></div>
+    <div class="container page-header-content">
+      <p class="section-label">Stupite u kontakt</p>
+      <h1>Rezervišite termin</h1>
+    </div>
+  </header>
+
+  <!-- Sadržaj kontakta -->
+  <section class="contact-section">
+    <div class="container contact-grid">
+
+      <!-- Panel sa formom -->
+      <div class="form-panel" scrollAnimate>
+
+        @if (!submitted()) {
+          <h2 class="panel-title">Pošaljite poruku</h2>
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+
+            <div class="form-row">
+              <div class="form-group" [class.error]="isInvalid('name')">
+                <label for="name">Ime i prezime *</label>
+                <input id="name" type="text" formControlName="name" placeholder="Ana Jovanović" />
+                @if (isInvalid('name')) {
+                  <span class="error-msg">Molimo unesite vaše ime i prezime</span>
+                }
+              </div>
+
+              <div class="form-group" [class.error]="isInvalid('email')">
+                <label for="email">E-mail adresa *</label>
+                <input id="email" type="email" formControlName="email" placeholder="ana@primer.com" />
+                @if (isInvalid('email')) {
+                  <span class="error-msg">Molimo unesite ispravnu e-mail adresu</span>
+                }
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Telefon (opciono)</label>
+                <input id="phone" type="tel" formControlName="phone" placeholder="+381 06X XXX XXXX" />
+              </div>
+
+              <div class="form-group">
+                <label for="service">Usluga koja vas zanima</label>
+                <select id="service" formControlName="service">
+                  <option value="">Izaberite uslugu...</option>
+                  <option value="photography">Fotografija</option>
+                  <option value="filming">Snimanje</option>
+                  <option value="editing">Montaža</option>
+                  <option value="other">Ostalo</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" [class.error]="isInvalid('message')">
+              <label for="message">Vaša poruka *</label>
+              <textarea
+                id="message"
+                formControlName="message"
+                rows="6"
+                placeholder="Recite nam o vašoj viziji, preferiranim datumima, lokaciji..."
+              ></textarea>
+              @if (isInvalid('message')) {
+                <span class="error-msg">Molimo unesite poruku (min. 10 karaktera)</span>
+              }
+            </div>
+
+            <button type="submit" class="btn-gold submit-btn" [disabled]="sending()">
+              @if (sending()) {
+                <span class="spinner"></span> Slanje...
+              } @else {
+                Pošaljite poruku
+              }
+            </button>
+          </form>
+        } @else {
+          <div class="success-state">
+            <div class="success-icon">&#10003;</div>
+            <h2>Poruka primljena!</h2>
+            <p>Hvala vam na poruci. Odgovorićemo vam u roku od 24 sata.</p>
+            <button class="btn-outline" (click)="resetForm()">Pošaljite još jednu poruku</button>
+          </div>
+        }
+      </div>
+
+      <!-- Info panel -->
+      <div class="info-panel" scrollAnimate [scrollDelay]="2">
+        <h2 class="panel-title">Informacije o studiju</h2>
+
+        <div class="info-items">
+          <div class="info-item">
+            <div class="info-icon">&#9679;</div>
+            <div>
+              <h4>Lokacija</h4>
+              <p>Bulevar kralja Aleksandra 42<br>Niš 18000</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">&#9679;</div>
+            <div>
+              <h4>Telefon</h4>
+              <p>061 2196465<br>064 4525298</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">&#9679;</div>
+            <div>
+              <h4>E-mail</h4>
+              <p>kontakt&#64;dexy.com</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">&#9679;</div>
+            <div>
+              <h4>Radno vreme</h4>
+              <p>Pon – Pet: 10:00 – 18:00<br>Sub: Po dogovoru<br>Ned: Zatvoreno</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <p class="social-label">Pratite naš rad</p>
+          <div class="social-row">
+            <a href="#" class="social-link">Instagram</a>
+            <a href="#" class="social-link">Pinterest</a>
+            <a href="#" class="social-link">Facebook</a>
+          </div>
+        </div>
+
+        <div class="response-note">
+          <p>Obično odgovaramo u roku od <strong>24 sata</strong>. Za hitne upite, molimo vas pozovite nas direktno.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>

@@ -1,0 +1,90 @@
+<app-hero></app-hero>
+
+<!-- O nama -->
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image" scrollAnimate>
+        <img
+          src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=700&q=80"
+          alt="Fotograf na poslu"
+          loading="lazy"
+        />
+        <div class="about-badge">
+          <span class="badge-number">12+</span>
+          <span class="badge-text">Godina iskustva</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-label" scrollAnimate [scrollDelay]="1">Naša priča</p>
+        <h2 class="section-title" scrollAnimate [scrollDelay]="2">Umetnost sreće emociju</h2>
+        <p scrollAnimate [scrollDelay]="2">
+          Mi smo butik fotografski studio koji se specijalizuje za autentičnu fotografiju
+          vođenu emocijama. Naš pristup je nenametljiv — stapamo se sa vašim danom kako
+          biste ga mogli u potpunosti doživeti, a mi ga beležimo iskreno.
+        </p>
+        <p scrollAnimate [scrollDelay]="3">
+          Sa sedištem u Nišu, putujemo širom sveta za venčanja i uredničke projekte.
+          Svaka slika koju isporučujemo je priča — vaša priča — ispričana svetlom,
+          senkama i dušom.
+        </p>
+        <a routerLink="/contact" class="btn-outline" scrollAnimate [scrollDelay]="4">Kontaktirajte nas</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Usluge -->
+<section class="services-section">
+  <div class="container">
+    <div class="section-header" scrollAnimate>
+      <p class="section-label">Šta nudimo</p>
+      <h2 class="section-title">Naše usluge</h2>
+    </div>
+    <div class="services-grid">
+      @for (service of services; track service.title; let i = $index) {
+        <div class="service-card" scrollAnimate [scrollDelay]="i + 1">
+          <div class="service-icon" [innerHTML]="service.icon"></div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.desc }}</p>
+          <a routerLink="/contact" class="service-link">Upit &rarr;</a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Istaknuti radovi -->
+<section class="featured-section">
+  <div class="container">
+    <div class="section-header" scrollAnimate>
+      <p class="section-label">Pregled portfolia</p>
+      <h2 class="section-title">Istaknuti radovi</h2>
+    </div>
+    <div class="preview-grid">
+      @for (img of previewImages; track img.url; let i = $index) {
+        <div class="preview-item" scrollAnimate [scrollDelay]="i + 1">
+          <img [src]="img.url" [alt]="img.alt" loading="lazy" />
+          <div class="preview-overlay">
+            <a routerLink="/gallery" class="preview-link">Pogledajte galeriju</a>
+          </div>
+        </div>
+      }
+    </div>
+    <div class="featured-cta" scrollAnimate [scrollDelay]="4">
+      <a routerLink="/gallery" class="btn-gold">Pogledajte celu galeriju</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA baner -->
+<section class="cta-banner" scrollAnimate>
+  <div class="cta-bg"></div>
+  <div class="cta-overlay"></div>
+  <div class="container cta-content">
+    <p class="section-label">Spremni za početak?</p>
+    <h2>Hajde da zajedno stvorimo nešto prelepo</h2>
+    <p class="cta-sub">Ograničen broj termina za 2025–2026</p>
+    <a routerLink="/contact" class="btn-gold">Rezervišite termin</a>
+  </div>
+</section>

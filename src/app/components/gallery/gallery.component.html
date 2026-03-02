@@ -1,0 +1,53 @@
+<div class="gallery-page">
+  <!-- Zaglavlje stranice -->
+  <header class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="page-header-overlay"></div>
+    <div class="container page-header-content">
+      <p class="section-label">Naš portfolio</p>
+      <h1>Galerija</h1>
+      <p class="header-sub">Pažljivo odabrana kolekcija naših najboljih radova</p>
+    </div>
+  </header>
+
+  <!-- Traka sa filterima -->
+  <div class="filter-bar">
+    <div class="container filter-container">
+      @for (f of filters; track f) {
+        <button
+          class="filter-btn"
+          [class.active]="activeFilter() === f"
+          (click)="setFilter(f)"
+        >{{ f | titlecase }}</button>
+      }
+    </div>
+  </div>
+
+  <!-- Masonry mreža -->
+  <section class="gallery-section">
+    <div class="container">
+      <div class="masonry-grid">
+        @for (img of filteredImages; track img.url; let i = $index) {
+          <div class="masonry-item" scrollAnimate [scrollDelay]="(i % 3) + 1" (click)="openLightbox(img)">
+            <img [src]="img.thumb" [alt]="img.alt" loading="lazy" />
+            <div class="item-overlay">
+              <span class="overlay-icon">&#43;</span>
+              <span class="overlay-cat">{{ img.category | titlecase }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  @if (lightboxImage()) {
+    <div class="lightbox" (click)="closeLightbox()">
+      <button class="lightbox-close" (click)="closeLightbox()" aria-label="Zatvori">&times;</button>
+      <div class="lightbox-inner" (click)="$event.stopPropagation()">
+        <img [src]="lightboxImage()!.url" [alt]="lightboxImage()!.alt" />
+        <p class="lightbox-caption">{{ lightboxImage()!.alt }}</p>
+      </div>
+    </div>
+  }
+</div>
